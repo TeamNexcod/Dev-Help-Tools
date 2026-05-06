@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevHelp Tools — Developer Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0b0e;
+  --bg2:#0f1117;
+  --bg3:#14161e;
+  --card:#161820;
+  --card2:#1c1e28;
+  --border:#242630;
+  --border2:#2e3040;
+  --accent:#6c63ff;
+  --accent2:#4f46e5;
+  --accent3:#818cf8;
+  --green:#22c55e;
+  --red:#ef4444;
+  --yellow:#f59e0b;
+  --cyan:#06b6d4;
+  --text:#e8eaf0;
+  --text2:#9196a8;
+  --text3:#5c6070;
+  --sidebar:220px;
+  --radius:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow-x:hidden}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* ===== LANDING ===== */
+#landing{display:block}
+#app{display:none}
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;background:rgba(10,11,14,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:32px}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.3px;background:linear-gradient(135deg,#6c63ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.nav-logo span{color:var(--text2);-webkit-text-fill-color:var(--text2);font-weight:400;font-size:11px;margin-left:6px;font-family:'DM Sans',sans-serif}
+.nav-links{display:flex;gap:2px;flex:1}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:13px;font-weight:500;padding:5px 12px;border-radius:6px;transition:all 0.2s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.btn-outline{padding:6px 16px;border:1px solid var(--border2);border-radius:7px;background:transparent;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{padding:6px 16px;border:none;border-radius:7px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 20px 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(108,99,255,0.12),transparent),radial-gradient(ellipse 50% 40% at 80% 80%,rgba(6,182,212,0.06),transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.25);border-radius:20px;font-size:12px;color:var(--accent3);margin-bottom:24px;font-weight:500}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,68px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;max-width:820px;margin:0 auto 20px}
+.hero h1 .grad{background:linear-gradient(135deg,#6c63ff 0%,#818cf8 50%,#06b6d4 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:16px;color:var(--text2);max-width:520px;margin:0 auto 36px;line-height:1.7;font-weight:400}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-lg{padding:11px 26px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;border:none}
+.btn-lg-primary{background:var(--accent);color:#fff}
+.btn-lg-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(108,99,255,0.3)}
+.btn-lg-ghost{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-lg-ghost:hover{border-color:var(--accent3);color:var(--accent3)}
+.hero-stats{display:flex;gap:40px;justify-content:center;margin-top:60px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--text)}
+.stat-label{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* FEATURES */
+.section{padding:80px 28px;max-width:1160px;margin:0 auto}
+.section-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent3);margin-bottom:12px}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,38px);font-weight:800;letter-spacing:-0.8px;margin-bottom:14px}
+.section-sub{color:var(--text2);font-size:15px;max-width:500px;line-height:1.7}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:all 0.25s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(108,99,255,0.4),transparent);opacity:0;transition:opacity 0.3s}
+.feature-card:hover{border-color:var(--border2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.3)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.feature-card h3{font-size:14px;font-weight:600;margin-bottom:7px}
+.feature-card p{font-size:13px;color:var(--text2);line-height:1.6}
+
+/* TOOLS PREVIEW */
+.tools-preview{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:60px 28px}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:960px;margin:40px auto 0}
+.tool-preview-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all 0.2s}
+.tool-preview-card:hover{border-color:var(--accent);background:var(--card2)}
+.tool-preview-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tool-preview-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.tool-preview-desc{font-size:11px;color:var(--text3)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:36px 28px;text-align:center}
+footer p{color:var(--text3);font-size:12px}
+footer strong{color:var(--text2)}
+
+/* ===== AUTH MODAL ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:400px;padding:32px;position:relative;animation:fadeUp 0.25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:4px;border-radius:4px}
+.modal-close:hover{color:var(--text)}
+.modal-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;background:linear-gradient(135deg,#6c63ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:24px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:0.3px}
+.form-group input{width:100%;padding:9px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;transition:border 0.2s}
+.form-group input:focus{border-color:var(--accent)}
+.btn-full{width:100%;padding:10px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;transition:all 0.2s;margin-bottom:10px}
+.btn-google{background:var(--bg3);color:var(--text);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s;margin-bottom:14px}
+.btn-google:hover{border-color:var(--accent3)}
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text3);font-size:12px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.modal-switch{text-align:center;font-size:12px;color:var(--text3);margin-top:14px}
+.modal-switch a{color:var(--accent3);cursor:pointer;text-decoration:none}
+
+/* ===== APP LAYOUT ===== */
+.app-layout{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:var(--sidebar);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-logo{padding:18px 16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sidebar-logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;background:linear-gradient(135deg,#6c63ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sidebar-user{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.user-info{min-width:0}
+.user-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-email{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidebar-nav{flex:1;padding:10px 10px}
+.nav-section{margin-bottom:16px}
+.nav-section-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text3);padding:0 8px;margin-bottom:6px}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all 0.18s;color:var(--text2);font-size:13px;font-weight:500;text-decoration:none;border:none;background:none;width:100%;text-align:left}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(108,99,255,0.12);color:var(--accent3)}
+.nav-item .icon{width:16px;text-align:center;font-size:14px}
+.nav-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:10px}
+.sidebar-bottom{padding:12px;border-top:1px solid var(--border)}
+.logout-btn{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all 0.18s;color:var(--text3);font-size:13px;width:100%;background:none;border:none;font-family:'DM Sans',sans-serif}
+.logout-btn:hover{background:rgba(239,68,68,0.1);color:var(--red)}
+
+/* ===== MAIN CONTENT ===== */
+.main-content{flex:1;overflow-y:auto;background:var(--bg)}
+.main-header{padding:16px 24px;border-bottom:1px solid var(--border);background:var(--bg2);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.page-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.3px}
+.page-sub{font-size:12px;color:var(--text3);margin-top:1px}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{width:32px;height:32px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text2);transition:all 0.2s;position:relative}
+.icon-btn:hover{border-color:var(--border2);color:var(--text)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--accent);border-radius:50%;border:1.5px solid var(--bg2)}
+.page-body{padding:20px 24px}
+
+/* ===== DASHBOARD ===== */
+.section-page{display:none}
+.section-page.active{display:block}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat-card-label{font-size:11px;color:var(--text3);font-weight:500;letter-spacing:0.3px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.stat-card-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:4px}
+.stat-card-change{font-size:11px;color:var(--green)}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.dash-grid{grid-template-columns:1fr}}
+.dash-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.dash-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dash-card-title{font-size:13px;font-weight:600}
+.dash-card-action{font-size:11px;color:var(--accent3);cursor:pointer}
+.activity-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.activity-text{font-size:12px;color:var(--text2);flex:1;min-width:0}
+.activity-text strong{color:var(--text);font-weight:500}
+.activity-time{font-size:11px;color:var(--text3);white-space:nowrap}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qa-btn{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px;cursor:pointer;transition:all 0.2s;text-align:left;font-family:'DM Sans',sans-serif}
+.qa-btn:hover{border-color:var(--accent);background:rgba(108,99,255,0.06)}
+.qa-btn-icon{font-size:18px;margin-bottom:6px;display:block}
+.qa-btn-label{font-size:12px;font-weight:600;color:var(--text);display:block}
+.qa-btn-sub{font-size:11px;color:var(--text3);display:block}
+.notif-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.notif-item:last-child{border-bottom:none}
+.notif-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.notif-text{font-size:12px;color:var(--text2);flex:1}
+.notif-text strong{color:var(--text);display:block;font-size:12px;margin-bottom:2px;font-weight:600}
+.notif-time{font-size:10px;color:var(--text3)}
+
+/* ===== TOOLS ===== */
+.tools-tab-list{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.tool-tab{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text2);transition:all 0.18s}
+.tool-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.tool-panel{display:none}
+.tool-panel.active{display:block}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:680px}
+.tool-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.tool-card > p{font-size:13px;color:var(--text2);margin-bottom:18px}
+.upload-area{border:1.5px dashed var(--border2);border-radius:10px;padding:32px;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:16px}
+.upload-area:hover{border-color:var(--accent);background:rgba(108,99,255,0.04)}
+.upload-area input{display:none}
+.upload-icon{font-size:28px;margin-bottom:10px}
+.upload-area h4{font-size:13px;font-weight:600;margin-bottom:4px}
+.upload-area p{font-size:12px;color:var(--text3)}
+.preview-row{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.preview-box{flex:1;min-width:140px}
+.preview-box label{font-size:11px;color:var(--text3);font-weight:600;display:block;margin-bottom:6px}
+.preview-img{width:100%;aspect-ratio:1;border-radius:8px;object-fit:contain;background:var(--bg3);border:1px solid var(--border);display:none}
+.img-placeholder{width:100%;aspect-ratio:1;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:11px}
+.size-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.size-chip{padding:5px 12px;border-radius:6px;border:1px solid var(--border2);font-size:12px;font-weight:500;cursor:pointer;background:var(--bg3);color:var(--text2);transition:all 0.18s}
+.size-chip.selected{border-color:var(--accent);color:var(--accent);background:rgba(108,99,255,0.08)}
+.tool-controls{display:flex;gap:10px;flex-wrap:wrap}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-item{background:var(--bg3);border-radius:8px;padding:12px}
+.info-item label{font-size:11px;color:var(--text3);display:block;margin-bottom:4px}
+.info-item span{font-size:14px;font-weight:600;color:var(--text)}
+.suggest-list{margin-top:14px}
+.suggest-item{display:flex;align-items:center;gap:8px;padding:8px;background:var(--bg3);border-radius:7px;margin-bottom:6px;font-size:12px;color:var(--text2)}
+.suggest-item .s-icon{font-size:14px}
+canvas{display:none}
+
+/* ===== MODULES ===== */
+.search-bar{display:flex;gap:10px;margin-bottom:16px}
+.search-bar input{flex:1;padding:9px 13px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none}
+.search-bar input:focus{border-color:var(--accent)}
+.cat-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cat-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;cursor:pointer;border:1px solid var(--border2);background:var(--card);color:var(--text2);transition:all 0.18s}
+.cat-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.modules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.module-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.2s}
+.module-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.module-thumb{aspect-ratio:16/9;background:var(--bg3);position:relative;overflow:hidden}
+.module-thumb img{width:100%;height:100%;object-fit:cover}
+.module-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);opacity:0;transition:0.2s}
+.module-card:hover .module-play{opacity:1}
+.module-play-btn{width:40px;height:40px;border-radius:50%;background:rgba(108,99,255,0.9);display:flex;align-items:center;justify-content:center;font-size:16px}
+.module-info{padding:12px}
+.module-cat{font-size:10px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:var(--accent3);margin-bottom:5px}
+.module-title{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.4}
+.module-desc{font-size:11px;color:var(--text3);line-height:1.5}
+
+/* VIDEO MODAL */
+.video-modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.video-modal.open{display:flex}
+.video-container{width:100%;max-width:800px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--border2)}
+.video-header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.video-frame{aspect-ratio:16/9;width:100%}
+.video-frame iframe{width:100%;height:100%;border:none}
+
+/* ===== HISTORY ===== */
+.history-tabs{display:flex;gap:6px;margin-bottom:16px}
+.history-tab{padding:6px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text2);transition:all 0.18s}
+.history-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.history-list{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.history-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);transition:background 0.18s}
+.history-row:last-child{border-bottom:none}
+.history-row:hover{background:var(--bg3)}
+.history-type-badge{padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.5px}
+.history-info{flex:1;min-width:0}
+.history-info-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-info-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.history-time{font-size:11px;color:var(--text3);white-space:nowrap}
+.empty-state{padding:48px;text-align:center;color:var(--text3)}
+.empty-state-icon{font-size:32px;margin-bottom:10px}
+.empty-state p{font-size:13px}
+
+/* ===== SUPPORT ===== */
+.tickets-list{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.ticket-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:all 0.2s}
+.ticket-card:hover{border-color:var(--border2)}
+.ticket-header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ticket-id{font-size:11px;color:var(--text3);font-weight:600}
+.status-badge{padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.5px;margin-left:auto}
+.status-open{background:rgba(245,158,11,0.15);color:var(--yellow)}
+.status-resolved{background:rgba(34,197,94,0.15);color:var(--green)}
+.status-closed{background:rgba(92,96,112,0.2);color:var(--text3)}
+.ticket-subject{font-size:13px;font-weight:600;margin-bottom:4px}
+.ticket-preview{font-size:12px;color:var(--text2)}
+.ticket-time{font-size:11px;color:var(--text3);margin-top:6px}
+
+/* NEW TICKET FORM */
+.new-ticket-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;max-width:560px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+textarea.form-input{width:100%;padding:9px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:100px;transition:border 0.2s}
+textarea.form-input:focus{border-color:var(--accent)}
+select.form-input{width:100%;padding:9px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;cursor:pointer}
+
+/* ===== NOTIFICATIONS ===== */
+.notif-list{display:flex;flex-direction:column;gap:8px}
+.notif-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;transition:all 0.2s}
+.notif-card.unread{border-left:3px solid var(--accent)}
+.notif-card-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.notif-card-body{flex:1;min-width:0}
+.notif-card-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.notif-card-msg{font-size:12px;color:var(--text2);line-height:1.5}
+.notif-card-time{font-size:11px;color:var(--text3);margin-top:5px}
+
+/* ===== TOAST ===== */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:1000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--card2);border:1px solid var(--border2);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;min-width:260px;max-width:340px;animation:slideIn 0.3s ease;pointer-events:all;box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.toast.removing{animation:slideOut 0.3s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{to{opacity:0;transform:translateX(40px)}}
+.toast-icon{font-size:16px}
+.toast-msg{font-size:13px;font-weight:500;flex:1}
+.toast-close{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:2px}
+.toast.success .toast-icon{color:var(--green)}
+.toast.error .toast-icon{color:var(--red)}
+.toast.info .toast-icon{color:var(--accent3)}
+.toast.warning .toast-icon{color:var(--yellow)}
+
+/* ===== LOADING ===== */
+.spinner{width:36px;height:36px;border:2.5px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:500}
+.loading-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:22px;background:linear-gradient(135deg,#6c63ff,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.progress-bar-wrap{width:200px;height:3px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--accent);border-radius:3px;animation:progress 1.4s ease forwards}
+@keyframes progress{from{width:0}to{width:100%}}
+
+/* ===== UTILS ===== */
+.flex{display:flex}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-8{gap:8px}
+.gap-10{gap:10px}
+.text-xs{font-size:11px}
+.text-sm{font-size:12px}
+.color-text2{color:var(--text2)}
+.color-text3{color:var(--text3)}
+.mb-12{margin-bottom:12px}
+.mb-16{margin-bottom:16px}
+.mb-20{margin-bottom:20px}
+.fw-600{font-weight:600}
+.tag{padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:0.5px}
+.tag-purple{background:rgba(108,99,255,0.15);color:var(--accent3)}
+.tag-green{background:rgba(34,197,94,0.12);color:var(--green)}
+.tag-yellow{background:rgba(245,158,11,0.12);color:var(--yellow)}
+.tag-cyan{background:rgba(6,182,212,0.12);color:var(--cyan)}
+hr.divider-line{border:none;border-top:1px solid var(--border);margin:16px 0}
+
+@media(max-width:680px){
+  .sidebar{position:fixed;left:-220px;top:0;bottom:0;z-index:50;transition:left 0.25s}
+  .sidebar.open{left:0}
+  .nav-links{display:none}
+  .dash-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">DevHelp Tools</div>
+  <div class="spinner"></div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill"></div></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <div class="video-container">
+    <div class="video-header">
+      <div>
+        <div style="font-size:14px;font-weight:600" id="videoTitle">Tutorial</div>
+        <div style="font-size:11px;color:var(--text3)" id="videoCat">Category</div>
+      </div>
+      <button class="modal-close" onclick="closeVideo()">✕</button>
+    </div>
+    <div class="video-frame"><iframe id="videoFrame" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-logo">DevHelp Tools</div>
+    <div class="modal-sub" id="authSub">Sign in to your developer account</div>
+    
+    <!-- Sign In -->
+    <div id="signInForm">
+      <button class="btn-google" onclick="signInWithGoogle()">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider">or sign in with email</div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="siEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="siPassword" placeholder="••••••••">
+      </div>
+      <button class="btn-full btn-primary" onclick="signInEmail()">Sign In</button>
+      <div class="modal-switch">
+        <a onclick="showForgot()">Forgot password?</a> &nbsp;·&nbsp; 
+        No account? <a onclick="showSignUp()">Sign up free</a>
+      </div>
+    </div>
+
+    <!-- Sign Up -->
+    <div id="signUpForm" style="display:none">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="suName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="suEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="suPassword" placeholder="Min. 6 characters">
+      </div>
+      <button class="btn-full btn-primary" onclick="signUpEmail()">Create Account</button>
+      <div class="modal-switch">Already have an account? <a onclick="showSignIn()">Sign in</a></div>
+    </div>
+
+    <!-- Forgot Password -->
+    <div id="forgotForm" style="display:none">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="fpEmail" placeholder="you@example.com">
+      </div>
+      <button class="btn-full btn-primary" onclick="sendReset()">Send Reset Link</button>
+      <div class="modal-switch"><a onclick="showSignIn()">← Back to sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="landing">
+  <nav class="navbar">
+    <div class="nav-logo">DevHelp Tools <span>for developers</span></div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#tools">Tools</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-outline" onclick="openAuth('in')">Sign In</button>
+      <button class="btn-primary" onclick="openAuth('up')">Get Started</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div style="position:relative;z-index:1">
+      <div class="hero-badge">🚀 Built for Android Developers</div>
+      <h1>The <span class="grad">Developer Platform</span><br>Built for the Play Store Era</h1>
+      <p>Resize app icons, optimize screenshots, create feature graphics, and grow as a developer — all in one professional dashboard.</p>
+      <div class="hero-actions">
+        <button class="btn-lg btn-lg-primary" onclick="openAuth('up')">Start Free →</button>
+        <button class="btn-lg btn-lg-ghost" onclick="openAuth('in')">Sign In</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Developer Tools</div></div>
+        <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Free to Use</div></div>
+        <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Learning Modules</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-label">Why DevHelp Tools</div>
+    <div class="section-title">Everything a Play Store<br>Developer Needs</div>
+    <div class="section-sub">Professional asset optimization tools, learning resources, and a productivity platform tailored for indie developers and studios.</div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(108,99,255,0.12)">🖼️</div><h3>Asset Optimization</h3><p>Resize app icons, banners, and screenshots to exact Play Store specifications instantly.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(6,182,212,0.12)">🎓</div><h3>Learning Modules</h3><p>Curated video tutorials on Android, Firebase, AdMob, UI Design, and Play Store optimization.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(34,197,94,0.12)">📊</div><h3>Activity History</h3><p>Track every tool usage, download, and watched tutorial with detailed history logs.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(245,158,11,0.12)">🔔</div><h3>Live Notifications</h3><p>Receive real-time updates, tool announcements, and maintenance alerts from the admin.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(239,68,68,0.12)">🎫</div><h3>Support System</h3><p>Submit support tickets, attach screenshots, and get help directly from the team.</p></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(129,140,248,0.12)">⚡</div><h3>Cloud Powered</h3><p>Powered by Firebase — your data syncs across devices, securely stored in the cloud.</p></div>
+    </div>
+  </section>
+
+  <div class="tools-preview" id="tools">
+    <div style="max-width:960px;margin:0 auto;text-align:center">
+      <div class="section-label" style="text-align:center">Developer Tools</div>
+      <div class="section-title" style="text-align:center">Ready-to-use Play Store<br>Optimization Tools</div>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-preview-card"><div class="tool-preview-icon" style="background:rgba(108,99,255,0.12)">📱</div><div><div class="tool-preview-name">App Icon Resizer</div><div class="tool-preview-desc">Resize to all Play Store sizes</div></div></div>
+      <div class="tool-preview-card"><div class="tool-preview-icon" style="background:rgba(6,182,212,0.12)">🖼️</div><div><div class="tool-preview-name">Banner Resizer</div><div class="tool-preview-desc">Developer banner optimization</div></div></div>
+      <div class="tool-preview-card"><div class="tool-preview-icon" style="background:rgba(34,197,94,0.12)">✨</div><div><div class="tool-preview-name">Feature Graphic</div><div class="tool-preview-desc">1024×500 auto-generate</div></div></div>
+      <div class="tool-preview-card"><div class="tool-preview-icon" style="background:rgba(245,158,11,0.12)">📸</div><div><div class="tool-preview-name">Screenshot Optimizer</div><div class="tool-preview-desc">Compress & resize screenshots</div></div></div>
+      <div class="tool-preview-card"><div class="tool-preview-icon" style="background:rgba(239,68,68,0.12)">🔍</div><div><div class="tool-preview-name">Image Analyzer</div><div class="tool-preview-desc">Dimensions & optimization tips</div></div></div>
+    </div>
+  </div>
+
+  <section class="section" id="about" style="text-align:center">
+    <div class="section-label">About</div>
+    <div class="section-title">Built by Developers,<br>for Developers</div>
+    <div class="section-sub" style="margin:0 auto 32px">DevHelp Tools was created to solve the everyday challenges faced by indie Android developers — from preparing Play Store assets to learning Firebase and AdMob integration. It's free, fast, and built to grow with you.</div>
+    <button class="btn-lg btn-lg-primary" onclick="openAuth('up')">Join DevHelp Tools →</button>
+  </section>
+
+  <footer>
+    <p><strong>DevHelp Tools</strong> &nbsp;·&nbsp; Built for Android Developers &nbsp;·&nbsp; Powered by Firebase</p>
+    <p style="margin-top:6px">© 2024 DevHelp Tools. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- APP DASHBOARD -->
+<div id="app">
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0">D</div>
+        <div class="sidebar-logo-text">DevHelp</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar" id="sidebarAvatar">U</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebarName">User</div>
+          <div class="user-email" id="sidebarEmail">user@email.com</div>
+        </div>
+      </div>
+      <div class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Main</div>
+          <button class="nav-item active" data-section="dashboard"><span class="icon">⚡</span>Dashboard</button>
+          <button class="nav-item" data-section="notifications"><span class="icon">🔔</span>Notifications<span class="nav-badge" id="notifBadge" style="display:none">0</span></button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Tools</div>
+          <button class="nav-item" data-section="tools"><span class="icon">🛠️</span>Developer Tools</button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Learn</div>
+          <button class="nav-item" data-section="modules"><span class="icon">🎓</span>Learning Modules</button>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">Account</div>
+          <button class="nav-item" data-section="history"><span class="icon">📋</span>History</button>
+          <button class="nav-item" data-section="support"><span class="icon">🎫</span>Support</button>
+        </div>
+      </div>
+      <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logOut()">🚪 Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-content">
+      <!-- Dashboard -->
+      <div class="section-page active" id="page-dashboard">
+        <div class="main-header">
+          <div><div class="page-title" id="dashWelcome">Good morning 👋</div><div class="page-sub">Here's your developer overview</div></div>
+          <div class="header-actions">
+            <div class="icon-btn" onclick="showSection('notifications')" id="notifBtn">🔔<span class="notif-dot" id="notifDot" style="display:none"></span></div>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="stats-row" id="dashStats">
+            <div class="stat-card"><div class="stat-card-label">⚡ Tools Used</div><div class="stat-card-val" id="statTools">0</div><div class="stat-card-change">All time</div></div>
+            <div class="stat-card"><div class="stat-card-label">📥 Downloads</div><div class="stat-card-val" id="statDownloads">0</div><div class="stat-card-change">Total</div></div>
+            <div class="stat-card"><div class="stat-card-label">🎓 Modules</div><div class="stat-card-val" id="statModules">0</div><div class="stat-card-change">Watched</div></div>
+            <div class="stat-card"><div class="stat-card-label">🎫 Tickets</div><div class="stat-card-val" id="statTickets">0</div><div class="stat-card-change">Open</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">Recent Activity</div>
+                <div class="dash-card-action" onclick="showSection('history')">View all →</div>
+              </div>
+              <div id="recentActivity"><div class="empty-state"><div class="empty-state-icon">📋</div><p>No activity yet. Start using tools!</p></div></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header"><div class="dash-card-title">Quick Actions</div></div>
+              <div class="quick-actions">
+                <button class="qa-btn" onclick="showSection('tools')"><span class="qa-btn-icon">🖼️</span><span class="qa-btn-label">Resize Icon</span><span class="qa-btn-sub">App Icon Resizer</span></button>
+                <button class="qa-btn" onclick="showSection('tools')"><span class="qa-btn-icon">📸</span><span class="qa-btn-label">Optimize</span><span class="qa-btn-sub">Screenshot tool</span></button>
+                <button class="qa-btn" onclick="showSection('modules')"><span class="qa-btn-icon">🎓</span><span class="qa-btn-label">Learn</span><span class="qa-btn-sub">Browse modules</span></button>
+                <button class="qa-btn" onclick="showSection('support')"><span class="qa-btn-icon">🎫</span><span class="qa-btn-label">Get Help</span><span class="qa-btn-sub">Open a ticket</span></button>
+              </div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">Notifications</div>
+                <div class="dash-card-action" onclick="showSection('notifications')">View all →</div>
+              </div>
+              <div id="dashNotifs"><div class="empty-state"><div class="empty-state-icon">🔔</div><p>No new notifications</p></div></div>
+            </div>
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div class="dash-card-title">Recent Downloads</div>
+                <div class="dash-card-action" onclick="showSection('history')">View all →</div>
+              </div>
+              <div id="recentDownloads"><div class="empty-state"><div class="empty-state-icon">📥</div><p>No downloads yet</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="section-page" id="page-tools">
+        <div class="main-header">
+          <div><div class="page-title">🛠️ Developer Tools</div><div class="page-sub">Play Store asset optimization tools</div></div>
+        </div>
+        <div class="page-body">
+          <div class="tools-tab-list">
+            <button class="tool-tab active" onclick="switchTool('icon',this)">App Icon</button>
+            <button class="tool-tab" onclick="switchTool('banner',this)">Banner</button>
+            <button class="tool-tab" onclick="switchTool('feature',this)">Feature Graphic</button>
+            <button class="tool-tab" onclick="switchTool('screenshot',this)">Screenshot</button>
+            <button class="tool-tab" onclick="switchTool('analyzer',this)">Analyzer</button>
+          </div>
+
+          <!-- App Icon -->
+          <div class="tool-panel active" id="tool-icon">
+            <div class="tool-card">
+              <h3>📱 App Icon Resizer</h3>
+              <p>Upload your icon and resize it to all required Play Store dimensions automatically.</p>
+              <div class="upload-area" onclick="document.getElementById('iconInput').click()">
+                <input type="file" id="iconInput" accept="image/*" onchange="loadIconPreview(this)">
+                <div class="upload-icon">🖼️</div>
+                <h4>Click to upload icon</h4>
+                <p>PNG, JPG supported · Recommended 1024×1024</p>
+              </div>
+              <div class="mb-16">
+                <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Select Output Size:</div>
+                <div class="size-chips" id="iconSizeChips">
+                  <div class="size-chip selected" data-w="512" data-h="512">512×512</div>
+                  <div class="size-chip" data-w="192" data-h="192">192×192</div>
+                  <div class="size-chip" data-w="144" data-h="144">144×144</div>
+                  <div class="size-chip" data-w="96" data-h="96">96×96</div>
+                  <div class="size-chip" data-w="72" data-h="72">72×72</div>
+                  <div class="size-chip" data-w="48" data-h="48">48×48</div>
+                </div>
+              </div>
+              <div class="preview-row">
+                <div class="preview-box">
+                  <label>Original</label>
+                  <div class="img-placeholder" id="iconOrigPlaceholder">No image</div>
+                  <img class="preview-img" id="iconOrigPreview">
+                </div>
+                <div class="preview-box">
+                  <label>Resized Preview</label>
+                  <div class="img-placeholder" id="iconResizePlaceholder">No image</div>
+                  <img class="preview-img" id="iconResizePreview">
+                </div>
+              </div>
+              <canvas id="iconCanvas"></canvas>
+              <div class="tool-controls">
+                <button class="btn-primary" onclick="resizeIcon()">Resize & Download</button>
+                <button class="btn-outline" onclick="clearTool('icon')">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner -->
+          <div class="tool-panel" id="tool-banner">
+            <div class="tool-card">
+              <h3>🖼️ Developer Banner Resizer</h3>
+              <p>Resize your developer banner to the correct Play Store dimensions.</p>
+              <div class="upload-area" onclick="document.getElementById('bannerInput').click()">
+                <input type="file" id="bannerInput" accept="image/*" onchange="loadBannerPreview(this)">
+                <div class="upload-icon">🖼️</div>
+                <h4>Click to upload banner</h4>
+                <p>Recommended source: 1024×500 or higher</p>
+              </div>
+              <div class="mb-16">
+                <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Output Size:</div>
+                <div class="size-chips" id="bannerSizeChips">
+                  <div class="size-chip selected" data-w="1024" data-h="500">1024×500 (Feature)</div>
+                  <div class="size-chip" data-w="1024" data-h="500">2048×1000</div>
+                  <div class="size-chip" data-w="800" data-h="400">800×400</div>
+                </div>
+              </div>
+              <div class="preview-row">
+                <div class="preview-box">
+                  <label>Original</label>
+                  <div class="img-placeholder" id="bannerOrigPlaceholder">No image</div>
+                  <img class="preview-img" id="bannerOrigPreview">
+                </div>
+                <div class="preview-box">
+                  <label>Resized</label>
+                  <div class="img-placeholder" id="bannerResizePlaceholder">No image</div>
+                  <img class="preview-img" id="bannerResizePreview">
+                </div>
+              </div>
+              <canvas id="bannerCanvas"></canvas>
+              <div class="tool-controls">
+                <button class="btn-primary" onclick="resizeBanner()">Resize & Download</button>
+                <button class="btn-outline" onclick="clearTool('banner')">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feature Graphic -->
+          <div class="tool-panel" id="tool-feature">
+            <div class="tool-card">
+              <h3>✨ Feature Graphic Optimizer</h3>
+              <p>Generate a properly sized 1024×500 feature graphic for Play Store.</p>
+              <div class="upload-area" onclick="document.getElementById('featureInput').click()">
+                <input type="file" id="featureInput" accept="image/*" onchange="loadFeaturePreview(this)">
+                <div class="upload-icon">✨</div>
+                <h4>Click to upload image</h4>
+                <p>Output will be 1024×500 pixels</p>
+              </div>
+              <div class="preview-row">
+                <div class="preview-box">
+                  <label>Original</label>
+                  <div class="img-placeholder" id="featureOrigPlaceholder" style="aspect-ratio:16/9">No image</div>
+                  <img class="preview-img" id="featureOrigPreview" style="aspect-ratio:16/9">
+                </div>
+                <div class="preview-box">
+                  <label>1024×500 Output</label>
+                  <div class="img-placeholder" id="featureResizePlaceholder" style="aspect-ratio:1024/500">No image</div>
+                  <img class="preview-img" id="featureResizePreview" style="aspect-ratio:1024/500">
+                </div>
+              </div>
+              <canvas id="featureCanvas"></canvas>
+              <div class="tool-controls">
+                <button class="btn-primary" onclick="resizeFeature()">Generate & Download</button>
+                <button class="btn-outline" onclick="clearTool('feature')">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Screenshot -->
+          <div class="tool-panel" id="tool-screenshot">
+            <div class="tool-card">
+              <h3>📸 Screenshot Optimizer</h3>
+              <p>Compress and resize your screenshots for Play Store listings.</p>
+              <div class="upload-area" onclick="document.getElementById('screenshotInput').click()">
+                <input type="file" id="screenshotInput" accept="image/*" multiple onchange="loadScreenshotPreview(this)">
+                <div class="upload-icon">📸</div>
+                <h4>Click to upload screenshot(s)</h4>
+                <p>Multiple files supported · Max 8MB each</p>
+              </div>
+              <div class="mb-16">
+                <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Quality:</div>
+                <div class="size-chips" id="qualityChips">
+                  <div class="size-chip" data-q="0.5">50% — Compressed</div>
+                  <div class="size-chip selected" data-q="0.75">75% — Balanced</div>
+                  <div class="size-chip" data-q="0.9">90% — High Quality</div>
+                </div>
+              </div>
+              <div class="preview-row">
+                <div class="preview-box">
+                  <label>Original</label>
+                  <div class="img-placeholder" id="ssOrigPlaceholder" style="aspect-ratio:9/16">No image</div>
+                  <img class="preview-img" id="ssOrigPreview" style="aspect-ratio:9/16">
+                </div>
+                <div class="preview-box">
+                  <label>Optimized</label>
+                  <div class="img-placeholder" id="ssResizePlaceholder" style="aspect-ratio:9/16">No image</div>
+                  <img class="preview-img" id="ssResizePreview" style="aspect-ratio:9/16">
+                </div>
+              </div>
+              <canvas id="ssCanvas"></canvas>
+              <div style="font-size:12px;color:var(--text2);margin-bottom:12px" id="ssSizeInfo"></div>
+              <div class="tool-controls">
+                <button class="btn-primary" onclick="optimizeScreenshot()">Optimize & Download</button>
+                <button class="btn-outline" onclick="clearTool('screenshot')">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analyzer -->
+          <div class="tool-panel" id="tool-analyzer">
+            <div class="tool-card">
+              <h3>🔍 Image Analyzer</h3>
+              <p>Analyze any image and get Play Store optimization recommendations.</p>
+              <div class="upload-area" onclick="document.getElementById('analyzerInput').click()">
+                <input type="file" id="analyzerInput" accept="image/*" onchange="analyzeImage(this)">
+                <div class="upload-icon">🔍</div>
+                <h4>Click to analyze image</h4>
+                <p>Get dimensions, file size, and optimization tips</p>
+              </div>
+              <div id="analyzerResults" style="display:none">
+                <div class="info-grid mb-16">
+                  <div class="info-item"><label>Width</label><span id="infoWidth">—</span></div>
+                  <div class="info-item"><label>Height</label><span id="infoHeight">—</span></div>
+                  <div class="info-item"><label>File Size</label><span id="infoSize">—</span></div>
+                  <div class="info-item"><label>Format</label><span id="infoFormat">—</span></div>
+                </div>
+                <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px">Optimization Suggestions:</div>
+                <div class="suggest-list" id="suggestList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modules -->
+      <div class="section-page" id="page-modules">
+        <div class="main-header">
+          <div><div class="page-title">🎓 Learning Modules</div><div class="page-sub">Tutorials and guides for developers</div></div>
+        </div>
+        <div class="page-body">
+          <div class="search-bar">
+            <input type="text" placeholder="Search modules..." id="moduleSearch" oninput="filterModules()">
+          </div>
+          <div class="cat-filter" id="catFilter">
+            <button class="cat-btn active" data-cat="all" onclick="filterCat(this)">All</button>
+            <button class="cat-btn" data-cat="Android Development" onclick="filterCat(this)">Android</button>
+            <button class="cat-btn" data-cat="Firebase" onclick="filterCat(this)">Firebase</button>
+            <button class="cat-btn" data-cat="AdMob" onclick="filterCat(this)">AdMob</button>
+            <button class="cat-btn" data-cat="UI Design" onclick="filterCat(this)">UI Design</button>
+            <button class="cat-btn" data-cat="Play Store Optimization" onclick="filterCat(this)">Play Store</button>
+          </div>
+          <div class="modules-grid" id="modulesGrid">
+            <div class="empty-state" style="grid-column:1/-1"><div class="spinner"></div><p style="margin-top:12px">Loading modules...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="section-page" id="page-history">
+        <div class="main-header">
+          <div><div class="page-title">📋 History</div><div class="page-sub">Your activity and download logs</div></div>
+        </div>
+        <div class="page-body">
+          <div class="history-tabs">
+            <button class="history-tab active" onclick="switchHistoryTab('tool',this)">Tool Usage</button>
+            <button class="history-tab" onclick="switchHistoryTab('download',this)">Downloads</button>
+            <button class="history-tab" onclick="switchHistoryTab('module',this)">Watched Modules</button>
+            <button class="history-tab" onclick="switchHistoryTab('login',this)">Login History</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty-state"><div class="empty-state-icon">📋</div><p>No history yet</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Support -->
+      <div class="section-page" id="page-support">
+        <div class="main-header">
+          <div><div class="page-title">🎫 Support</div><div class="page-sub">Submit tickets and get help</div></div>
+          <div class="header-actions">
+            <button class="btn-primary" onclick="toggleNewTicket()">+ New Ticket</button>
+          </div>
+        </div>
+        <div class="page-body">
+          <div id="newTicketSection" style="display:none;margin-bottom:20px">
+            <div class="new-ticket-form">
+              <h3 style="font-size:14px;font-weight:700;margin-bottom:16px">Submit a Support Ticket</h3>
+              <div class="form-row mb-12">
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Subject</label>
+                  <input type="text" id="ticketSubject" class="form-group input" style="width:100%;padding:9px 13px;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text);font-size:13px;font-family:'DM Sans',sans-serif;outline:none" placeholder="Brief description">
+                </div>
+                <div class="form-group" style="margin-bottom:0">
+                  <label>Category</label>
+                  <select class="form-input" id="ticketCategory">
+                    <option>Bug Report</option>
+                    <option>Feature Request</option>
+                    <option>Tool Issue</option>
+                    <option>Account Problem</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Message</label>
+                <textarea class="form-input" id="ticketMessage" placeholder="Describe your issue in detail..."></textarea>
+              </div>
+              <div class="tool-controls">
+                <button class="btn-primary" onclick="submitTicket()">Submit Ticket</button>
+                <button class="btn-outline" onclick="toggleNewTicket()">Cancel</button>
+              </div>
+            </div>
+          </div>
+          <div class="tickets-list" id="ticketsList">
+            <div class="empty-state"><div class="empty-state-icon">🎫</div><p>No tickets yet. Submit your first ticket above.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="section-page" id="page-notifications">
+        <div class="main-header">
+          <div><div class="page-title">🔔 Notifications</div><div class="page-sub">Platform updates and announcements</div></div>
+          <div class="header-actions">
+            <button class="btn-outline" onclick="markAllRead()" style="font-size:12px;padding:5px 12px">Mark all read</button>
+          </div>
+        </div>
+        <div class="page-body">
+          <div class="notif-list" id="notifList">
+            <div class="empty-state"><div class="empty-state-icon">🔔</div><p>No notifications</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, sendPasswordResetEmail, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, addDoc, collection, query, where, orderBy, limit, getDocs, onSnapshot, updateDoc, serverTimestamp, increment, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBfmkiaFZELs-eYlECYheiV5iXHPxHUDrs",
+  authDomain: "devhelp-tools.firebaseapp.com",
+  projectId: "devhelp-tools",
+  storageBucket: "devhelp-tools.firebasestorage.app",
+  messagingSenderId: "674549085277",
+  appId: "1:674549085277:web:8562059654e64acd3389b4",
+  measurementId: "G-JNWSZ4BXY1"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let currentUser = null;
+let currentHistoryTab = 'tool';
+let currentModule = null;
+let allModules = [];
+let currentCat = 'all';
+
+// ===== AUTH STATE =====
+onAuthStateChanged(auth, async (user) => {
+  document.getElementById('loadingScreen').style.display = 'none';
+  if (user) {
+    currentUser = user;
+    await ensureUserDoc(user);
+    await logLoginHistory(user);
+    showApp(user);
+    loadDashboard();
+    loadNotifications();
+    loadModules();
+    loadHistory('tool');
+    loadTickets();
+  } else {
+    showLanding();
+  }
+});
+
+async function ensureUserDoc(user) {
+  const ref = doc(db, 'users', user.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      uid: user.uid,
+      email: user.email,
+      name: user.displayName || user.email.split('@')[0],
+      photoURL: user.photoURL || '',
+      role: 'user',
+      createdAt: serverTimestamp(),
+      toolUsage: 0,
+      downloads: 0,
+      modulesWatched: 0,
+      openTickets: 0,
+      blocked: false
+    });
+  }
+}
+
+async function logLoginHistory(user) {
+  try {
+    await addDoc(collection(db, 'toolHistory'), {
+      uid: user.uid,
+      type: 'login',
+      name: 'Session Login',
+      detail: navigator.userAgent.substring(0, 60),
+      createdAt: serverTimestamp()
+    });
+  } catch(e) {}
+}
+
+// ===== UI =====
+function showLanding() {
+  document.getElementById('landing').style.display = 'block';
+  document.getElementById('app').style.display = 'none';
+}
+
+function showApp(user) {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  // Sidebar user
+  const name = user.displayName || user.email.split('@')[0];
+  document.getElementById('sidebarName').textContent = name;
+  document.getElementById('sidebarEmail').textContent = user.email;
+  const av = document.getElementById('sidebarAvatar');
+  if (user.photoURL) {
+    av.innerHTML = `<img src="${user.photoURL}">`;
+  } else {
+    av.textContent = name.charAt(0).toUpperCase();
+  }
+  // Welcome
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dashWelcome').textContent = `${greet}, ${name.split(' ')[0]} 👋`;
+}
+
+// ===== DASHBOARD =====
+async function loadDashboard() {
+  if (!currentUser) return;
+  try {
+    const ref = doc(db, 'users', currentUser.uid);
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      const d = snap.data();
+      document.getElementById('statTools').textContent = d.toolUsage || 0;
+      document.getElementById('statDownloads').textContent = d.downloads || 0;
+      document.getElementById('statModules').textContent = d.modulesWatched || 0;
+      document.getElementById('statTickets').textContent = d.openTickets || 0;
+    }
+    // Recent activity
+    const q = query(collection(db,'toolHistory'), where('uid','==',currentUser.uid), orderBy('createdAt','desc'), limit(5));
+    const snap2 = await getDocs(q);
+    const acts = [];
+    snap2.forEach(d => acts.push({id:d.id,...d.data()}));
+    renderRecentActivity(acts);
+
+    // Recent downloads
+    const q2 = query(collection(db,'downloads'), where('uid','==',currentUser.uid), orderBy('createdAt','desc'), limit(4));
+    const snap3 = await getDocs(q2);
+    const dls = [];
+    snap3.forEach(d => dls.push({id:d.id,...d.data()}));
+    renderRecentDownloads(dls);
+  } catch(e) { console.log(e); }
+}
+
+function renderRecentActivity(acts) {
+  const el = document.getElementById('recentActivity');
+  if (!acts.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No activity yet. Start using tools!</p></div>'; return; }
+  el.innerHTML = acts.map(a => `
+    <div class="activity-item">
+      <div class="activity-dot" style="background:${typeColor(a.type)}"></div>
+      <div class="activity-text"><strong>${a.name || 'Action'}</strong> — ${a.detail || ''}</div>
+      <div class="activity-time">${timeAgo(a.createdAt)}</div>
+    </div>`).join('');
+}
+
+function renderRecentDownloads(dls) {
+  const el = document.getElementById('recentDownloads');
+  if (!dls.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📥</div><p>No downloads yet</p></div>'; return; }
+  el.innerHTML = dls.map(d => `
+    <div class="activity-item">
+      <div class="activity-dot" style="background:var(--cyan)"></div>
+      <div class="activity-text"><strong>${d.fileName || 'File'}</strong> — ${d.size || ''}</div>
+      <div class="activity-time">${timeAgo(d.createdAt)}</div>
+    </div>`).join('');
+}
+
+// ===== NOTIFICATIONS =====
+function loadNotifications() {
+  const q = query(collection(db,'notifications'), orderBy('createdAt','desc'), limit(20));
+  onSnapshot(q, snap => {
+    const notifs = [];
+    snap.forEach(d => notifs.push({id:d.id,...d.data()}));
+    renderNotifications(notifs);
+    renderDashNotifs(notifs.slice(0,3));
+    const unread = notifs.filter(n => !n.readBy || !n.readBy[currentUser?.uid]).length;
+    const badge = document.getElementById('notifBadge');
+    const dot = document.getElementById('notifDot');
+    if (unread > 0) {
+      badge.textContent = unread; badge.style.display = 'flex';
+      dot.style.display = 'block';
+    } else {
+      badge.style.display = 'none'; dot.style.display = 'none';
+    }
+  });
+}
+
+function renderNotifications(notifs) {
+  const el = document.getElementById('notifList');
+  if (!notifs.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔔</div><p>No notifications</p></div>'; return; }
+  el.innerHTML = notifs.map(n => {
+    const unread = !n.readBy || !n.readBy[currentUser?.uid];
+    return `<div class="notif-card ${unread?'unread':''}">
+      <div class="notif-card-icon" style="background:${notifBg(n.type)}">${notifIcon(n.type)}</div>
+      <div class="notif-card-body">
+        <div class="notif-card-title">${n.title || 'Notification'}</div>
+        <div class="notif-card-msg">${n.message || ''}</div>
+        <div class="notif-card-time">${timeAgo(n.createdAt)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderDashNotifs(notifs) {
+  const el = document.getElementById('dashNotifs');
+  if (!notifs.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🔔</div><p>No new notifications</p></div>'; return; }
+  el.innerHTML = notifs.map(n => `
+    <div class="notif-item">
+      <div class="notif-icon" style="background:${notifBg(n.type)}">${notifIcon(n.type)}</div>
+      <div class="notif-text"><strong>${n.title || 'Notification'}</strong>${n.message || ''}<div class="notif-time">${timeAgo(n.createdAt)}</div></div>
+    </div>`).join('');
+}
+
+window.markAllRead = async () => {
+  if (!currentUser) return;
+  const q = query(collection(db,'notifications'));
+  const snap = await getDocs(q);
+  for (const d of snap.docs) {
+    const data = d.data();
+    const readBy = data.readBy || {};
+    readBy[currentUser.uid] = true;
+    await updateDoc(doc(db,'notifications',d.id), {readBy});
+  }
+  toast('Marked all as read','success');
+};
+
+// ===== MODULES =====
+async function loadModules() {
+  try {
+    const q = query(collection(db,'modules'), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
+    allModules = [];
+    snap.forEach(d => allModules.push({id:d.id,...d.data()}));
+    renderModules(allModules);
+  } catch(e) {
+    // Show placeholder modules if firestore empty
+    allModules = [];
+    renderModules([]);
+  }
+}
+
+function renderModules(mods) {
+  const el = document.getElementById('modulesGrid');
+  const search = document.getElementById('moduleSearch').value.toLowerCase();
+  let filtered = mods.filter(m => {
+    const matchCat = currentCat === 'all' || m.category === currentCat;
+    const matchSearch = !search || m.title?.toLowerCase().includes(search) || m.description?.toLowerCase().includes(search);
+    return matchCat && matchSearch;
+  });
+  if (!filtered.length) {
+    el.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🎓</div><p>No modules found. Admin will add tutorials soon!</p></div>';
+    return;
+  }
+  el.innerHTML = filtered.map(m => `
+    <div class="module-card" onclick="openModule('${m.id}')">
+      <div class="module-thumb">
+        ${m.thumbnail ? `<img src="${m.thumbnail}" onerror="this.style.display='none'">` : ''}
+        <div class="module-play"><div class="module-play-btn">▶</div></div>
+      </div>
+      <div class="module-info">
+        <div class="module-cat">${m.category || 'General'}</div>
+        <div class="module-title">${m.title || 'Module'}</div>
+        <div class="module-desc">${m.description || ''}</div>
+      </div>
+    </div>`).join('');
+}
+
+window.filterModules = () => renderModules(allModules);
+window.filterCat = (btn) => {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = btn.dataset.cat;
+  renderModules(allModules);
+};
+
+window.openModule = async (id) => {
+  const mod = allModules.find(m => m.id === id);
+  if (!mod) return;
+  // Log watched
+  try {
+    await addDoc(collection(db,'toolHistory'), {uid:currentUser.uid, type:'module', name:'Watched Module', detail:mod.title, createdAt:serverTimestamp()});
+    await updateDoc(doc(db,'users',currentUser.uid), {modulesWatched:increment(1)});
+  } catch(e) {}
+  // Open video
+  const videoId = extractYouTubeId(mod.videoUrl);
+  if (!videoId) { toast('Invalid video URL','error'); return; }
+  document.getElementById('videoTitle').textContent = mod.title || 'Tutorial';
+  document.getElementById('videoCat').textContent = mod.category || '';
+  document.getElementById('videoFrame').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+  document.getElementById('videoModal').classList.add('open');
+};
+
+window.closeVideo = () => {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('videoFrame').src = '';
+};
+
+// ===== HISTORY =====
+async function loadHistory(type) {
+  currentHistoryTab = type;
+  const el = document.getElementById('historyList');
+  el.innerHTML = '<div class="empty-state"><div class="spinner"></div></div>';
+  try {
+    let q;
+    if (type === 'login') {
+      q = query(collection(db,'toolHistory'), where('uid','==',currentUser.uid), where('type','==','login'), orderBy('createdAt','desc'), limit(30));
+    } else if (type === 'download') {
+      q = query(collection(db,'downloads'), where('uid','==',currentUser.uid), orderBy('createdAt','desc'), limit(30));
+    } else if (type === 'module') {
+      q = query(collection(db,'toolHistory'), where('uid','==',currentUser.uid), where('type','==','module'), orderBy('createdAt','desc'), limit(30));
+    } else {
+      q = query(collection(db,'toolHistory'), where('uid','==',currentUser.uid), where('type','!=','login'), orderBy('type','desc'), limit(30));
+    }
+    const snap = await getDocs(q);
+    const rows = [];
+    snap.forEach(d => rows.push({id:d.id,...d.data()}));
+    if (!rows.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><p>No records found</p></div>'; return; }
+    el.innerHTML = rows.map(r => `
+      <div class="history-row">
+        <span class="history-type-badge tag tag-purple">${r.type?.toUpperCase() || 'ACTION'}</span>
+        <div class="history-info">
+          <div class="history-info-name">${r.name || r.fileName || 'Record'}</div>
+          <div class="history-info-sub">${r.detail || r.size || ''}</div>
+        </div>
+        <div class="history-time">${timeAgo(r.createdAt)}</div>
+      </div>`).join('');
+  } catch(e) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p>Could not load history</p></div>';
+  }
+}
+
+window.switchHistoryTab = (tab, btn) => {
+  document.querySelectorAll('.history-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  loadHistory(tab);
+};
+
+// ===== SUPPORT =====
+async function loadTickets() {
+  try {
+    const q = query(collection(db,'supportTickets'), where('uid','==',currentUser.uid), orderBy('createdAt','desc'));
+    const snap = await getDocs(q);
+    const tickets = [];
+    snap.forEach(d => tickets.push({id:d.id,...d.data()}));
+    renderTickets(tickets);
+  } catch(e) {
+    renderTickets([]);
+  }
+}
+
+function renderTickets(tickets) {
+  const el = document.getElementById('ticketsList');
+  if (!tickets.length) { el.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🎫</div><p>No tickets yet. Submit your first ticket above.</p></div>'; return; }
+  el.innerHTML = tickets.map(t => `
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <span class="ticket-id">#${t.id.substring(0,8).toUpperCase()}</span>
+        <span class="tag tag-purple">${t.category || 'General'}</span>
+        <span class="status-badge ${statusClass(t.status)}">${t.status?.toUpperCase() || 'OPEN'}</span>
+      </div>
+      <div class="ticket-subject">${t.subject || 'Support Request'}</div>
+      <div class="ticket-preview">${(t.message||'').substring(0,100)}${t.message?.length>100?'...':''}</div>
+      <div class="ticket-time">${timeAgo(t.createdAt)}</div>
+      ${t.adminReply ? `<div style="margin-top:10px;padding:10px;background:var(--bg3);border-radius:8px;font-size:12px;border-left:3px solid var(--accent)"><strong style="display:block;margin-bottom:4px;font-size:11px;color:var(--accent3)">Admin Reply</strong>${t.adminReply}</div>` : ''}
+    </div>`).join('');
+}
+
+window.toggleNewTicket = () => {
+  const s = document.getElementById('newTicketSection');
+  s.style.display = s.style.display === 'none' ? 'block' : 'none';
+};
+
+window.submitTicket = async () => {
+  const subject = document.getElementById('ticketSubject').value.trim();
+  const category = document.getElementById('ticketCategory').value;
+  const message = document.getElementById('ticketMessage').value.trim();
+  if (!subject || !message) { toast('Please fill all fields','warning'); return; }
+  try {
+    await addDoc(collection(db,'supportTickets'), {
+      uid: currentUser.uid,
+      email: currentUser.email,
+      name: currentUser.displayName || currentUser.email.split('@')[0],
+      subject, category, message,
+      status: 'open',
+      createdAt: serverTimestamp()
+    });
+    await updateDoc(doc(db,'users',currentUser.uid), {openTickets:increment(1)});
+    document.getElementById('ticketSubject').value = '';
+    document.getElementById('ticketMessage').value = '';
+    toggleNewTicket();
+    toast('Ticket submitted successfully','success');
+    loadTickets();
+  } catch(e) { toast('Failed to submit ticket','error'); }
+};
+
+// ===== AUTH FUNCTIONS =====
+window.openAuth = (mode) => {
+  document.getElementById('authModal').classList.add('open');
+  if (mode === 'up') showSignUp(); else showSignIn();
+};
+
+window.showSignIn = () => {
+  document.getElementById('signInForm').style.display = 'block';
+  document.getElementById('signUpForm').style.display = 'none';
+  document.getElementById('forgotForm').style.display = 'none';
+  document.getElementById('authSub').textContent = 'Sign in to your developer account';
+};
+window.showSignUp = () => {
+  document.getElementById('signInForm').style.display = 'none';
+  document.getElementById('signUpForm').style.display = 'block';
+  document.getElementById('forgotForm').style.display = 'none';
+  document.getElementById('authSub').textContent = 'Create your free account';
+};
+window.showForgot = () => {
+  document.getElementById('signInForm').style.display = 'none';
+  document.getElementById('signUpForm').style.display = 'none';
+  document.getElementById('forgotForm').style.display = 'block';
+  document.getElementById('authSub').textContent = 'Reset your password';
+};
+
+window.signInWithGoogle = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+    document.getElementById('authModal').classList.remove('open');
+    toast('Signed in with Google','success');
+  } catch(e) { toast(e.message,'error'); }
+};
+
+window.signInEmail = async () => {
+  const email = document.getElementById('siEmail').value.trim();
+  const pass = document.getElementById('siPassword').value;
+  if (!email || !pass) { toast('Fill in all fields','warning'); return; }
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+    document.getElementById('authModal').classList.remove('open');
+    toast('Welcome back!','success');
+  } catch(e) { toast('Invalid credentials','error'); }
+};
+
+window.signUpEmail = async () => {
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  const pass = document.getElementById('suPassword').value;
+  if (!name || !email || !pass) { toast('Fill in all fields','warning'); return; }
+  if (pass.length < 6) { toast('Password must be at least 6 characters','warning'); return; }
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, {displayName: name});
+    document.getElementById('authModal').classList.remove('open');
+    toast('Account created! Welcome to DevHelp Tools 🎉','success');
+  } catch(e) { toast(e.message,'error'); }
+};
+
+window.sendReset = async () => {
+  const email = document.getElementById('fpEmail').value.trim();
+  if (!email) { toast('Enter your email','warning'); return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast('Reset link sent! Check your email','success');
+    showSignIn();
+  } catch(e) { toast('Failed to send reset link','error'); }
+};
+
+window.logOut = async () => {
+  await signOut(auth);
+  toast('Signed out','info');
+};
+
+// ===== NAVIGATION =====
+window.showSection = (section) => {
+  document.querySelectorAll('.section-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+section).classList.add('active');
+  document.querySelector(`[data-section="${section}"]`)?.classList.add('active');
+  if (section === 'history') loadHistory(currentHistoryTab);
+  if (section === 'support') loadTickets();
+};
+
+document.querySelectorAll('.nav-item[data-section]').forEach(btn => {
+  btn.addEventListener('click', () => showSection(btn.dataset.section));
+});
+
+// ===== TOOLS =====
+window.switchTool = (tool, btn) => {
+  document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tool-'+tool).classList.add('active');
+};
+
+// Size chip selection
+document.querySelectorAll('.size-chips').forEach(container => {
+  container.querySelectorAll('.size-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      container.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+    });
+  });
+});
+
+// ICON TOOL
+let iconFile = null;
+window.loadIconPreview = (input) => {
+  const file = input.files[0];
+  if (!file) return;
+  iconFile = file;
+  const url = URL.createObjectURL(file);
+  document.getElementById('iconOrigPreview').src = url;
+  document.getElementById('iconOrigPreview').style.display = 'block';
+  document.getElementById('iconOrigPlaceholder').style.display = 'none';
+};
+
+window.resizeIcon = async () => {
+  if (!iconFile) { toast('Upload an image first','warning'); return; }
+  const chip = document.querySelector('#iconSizeChips .size-chip.selected');
+  const w = parseInt(chip.dataset.w), h = parseInt(chip.dataset.h);
+  const canvas = document.getElementById('iconCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = w; canvas.height = h;
+  const img = new Image();
+  img.src = URL.createObjectURL(iconFile);
+  img.onload = async () => {
+    ctx.drawImage(img, 0, 0, w, h);
+    const preview = document.getElementById('iconResizePreview');
+    preview.src = canvas.toDataURL('image/png');
+    preview.style.display = 'block';
+    document.getElementById('iconResizePlaceholder').style.display = 'none';
+    canvas.toBlob(async blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `icon_${w}x${h}.png`;
+      a.click();
+      await logToolUse('App Icon Resizer', `Resized to ${w}×${h}px`);
+      await logDownload(`icon_${w}x${h}.png`, formatBytes(blob.size));
+      toast(`Icon resized to ${w}×${h} and downloaded!`,'success');
+    }, 'image/png');
+  };
+};
+
+// BANNER TOOL
+let bannerFile = null;
+window.loadBannerPreview = (input) => {
+  const file = input.files[0]; if (!file) return;
+  bannerFile = file;
+  const url = URL.createObjectURL(file);
+  const prev = document.getElementById('bannerOrigPreview');
+  prev.src = url; prev.style.display = 'block';
+  document.getElementById('bannerOrigPlaceholder').style.display = 'none';
+};
+window.resizeBanner = () => {
+  if (!bannerFile) { toast('Upload an image first','warning'); return; }
+  const chip = document.querySelector('#bannerSizeChips .size-chip.selected');
+  const w = parseInt(chip.dataset.w), h = parseInt(chip.dataset.h);
+  processResize(bannerFile, w, h, 'bannerCanvas', 'bannerResizePreview', 'bannerResizePlaceholder', `banner_${w}x${h}.png`, 'Developer Banner Resizer');
+};
+
+// FEATURE TOOL
+let featureFile = null;
+window.loadFeaturePreview = (input) => {
+  const file = input.files[0]; if (!file) return;
+  featureFile = file;
+  const url = URL.createObjectURL(file);
+  const prev = document.getElementById('featureOrigPreview');
+  prev.src = url; prev.style.display = 'block';
+  document.getElementById('featureOrigPlaceholder').style.display = 'none';
+};
+window.resizeFeature = () => {
+  if (!featureFile) { toast('Upload an image first','warning'); return; }
+  processResize(featureFile, 1024, 500, 'featureCanvas', 'featureResizePreview', 'featureResizePlaceholder', 'feature_graphic_1024x500.png', 'Feature Graphic Generator');
+};
+
+// SCREENSHOT TOOL
+let screenshotFile = null;
+window.loadScreenshotPreview = (input) => {
+  const file = input.files[0]; if (!file) return;
+  screenshotFile = file;
+  const url = URL.createObjectURL(file);
+  const prev = document.getElementById('ssOrigPreview');
+  prev.src = url; prev.style.display = 'block';
+  document.getElementById('ssOrigPlaceholder').style.display = 'none';
+  document.getElementById('ssSizeInfo').textContent = `Original size: ${formatBytes(file.size)}`;
+};
+window.optimizeScreenshot = () => {
+  if (!screenshotFile) { toast('Upload a screenshot first','warning'); return; }
+  const chip = document.querySelector('#qualityChips .size-chip.selected');
+  const quality = parseFloat(chip.dataset.q);
+  const canvas = document.getElementById('ssCanvas');
+  const ctx = canvas.getContext('2d');
+  const img = new Image();
+  img.src = URL.createObjectURL(screenshotFile);
+  img.onload = () => {
+    canvas.width = img.width; canvas.height = img.height;
+    ctx.drawImage(img, 0, 0);
+    const prev = document.getElementById('ssResizePreview');
+    prev.src = canvas.toDataURL('image/jpeg', quality);
+    prev.style.display = 'block';
+    document.getElementById('ssResizePlaceholder').style.display = 'none';
+    canvas.toBlob(async blob => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `screenshot_optimized.jpg`; a.click();
+      document.getElementById('ssSizeInfo').textContent = `Original: ${formatBytes(screenshotFile.size)} → Optimized: ${formatBytes(blob.size)} (${Math.round((1-blob.size/screenshotFile.size)*100)}% smaller)`;
+      await logToolUse('Screenshot Optimizer', `Quality: ${quality*100}%`);
+      await logDownload('screenshot_optimized.jpg', formatBytes(blob.size));
+      toast('Screenshot optimized and downloaded!','success');
+    }, 'image/jpeg', quality);
+  };
+};
+
+// IMAGE ANALYZER
+window.analyzeImage = (input) => {
+  const file = input.files[0]; if (!file) return;
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  img.onload = async () => {
+    document.getElementById('analyzerResults').style.display = 'block';
+    document.getElementById('infoWidth').textContent = img.width + 'px';
+    document.getElementById('infoHeight').textContent = img.height + 'px';
+    document.getElementById('infoSize').textContent = formatBytes(file.size);
+    document.getElementById('infoFormat').textContent = file.type.split('/')[1]?.toUpperCase() || 'Unknown';
+    const suggestions = generateSuggestions(img.width, img.height, file.size);
+    document.getElementById('suggestList').innerHTML = suggestions.map(s => `<div class="suggest-item"><span class="s-icon">${s.icon}</span>${s.text}</div>`).join('');
+    await logToolUse('Image Analyzer', `${img.width}×${img.height}px, ${formatBytes(file.size)}`);
+  };
+};
+
+function generateSuggestions(w, h, size) {
+  const sug = [];
+  if (w !== h) sug.push({icon:'⚠️', text:'Image is not square. App icons should be 512×512.'});
+  if (w < 512) sug.push({icon:'📐', text:`Width is ${w}px. Recommended minimum for app icons is 512px.`});
+  if (size > 1024*1024) sug.push({icon:'📦', text:`File size is ${formatBytes(size)}. Consider compressing to under 1MB.`});
+  if (w === 1024 && h === 500) sug.push({icon:'✅', text:'Perfect dimensions for a Play Store Feature Graphic!'});
+  if (w === 512 && h === 512) sug.push({icon:'✅', text:'Perfect dimensions for a Play Store App Icon!'});
+  if (!sug.length) sug.push({icon:'✅', text:'Image looks good! Use the resizer tools for specific sizes.'});
+  sug.push({icon:'📱', text:'Recommended Play Store sizes: 512×512 (icon), 1024×500 (feature), 1080×1920 (screenshot)'});
+  return sug;
+}
+
+function processResize(file, w, h, canvasId, previewId, placeholderId, filename, toolName) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext('2d');
+  canvas.width = w; canvas.height = h;
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+  img.onload = async () => {
+    const scale = Math.max(w/img.width, h/img.height);
+    const sw = img.width*scale, sh = img.height*scale;
+    ctx.drawImage(img, (w-sw)/2, (h-sh)/2, sw, sh);
+    const prev = document.getElementById(previewId);
+    prev.src = canvas.toDataURL('image/png');
+    prev.style.display = 'block';
+    document.getElementById(placeholderId).style.display = 'none';
+    canvas.toBlob(async blob => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+      await logToolUse(toolName, `${w}×${h}px`);
+      await logDownload(filename, formatBytes(blob.size));
+      toast(`Resized to ${w}×${h} and downloaded!`,'success');
+    }, 'image/png');
+  };
+}
+
+window.clearTool = (tool) => {
+  const tools = {
+    icon: ['iconInput','iconOrigPreview','iconResizePreview','iconOrigPlaceholder','iconResizePlaceholder'],
+    banner: ['bannerInput','bannerOrigPreview','bannerResizePreview','bannerOrigPlaceholder','bannerResizePlaceholder'],
+    feature: ['featureInput','featureOrigPreview','featureResizePreview','featureOrigPlaceholder','featureResizePlaceholder'],
+    screenshot: ['screenshotInput','ssOrigPreview','ssResizePreview','ssOrigPlaceholder','ssResizePlaceholder'],
+  };
+  tools[tool]?.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.tagName === 'INPUT') el.value = '';
+    else if (el.tagName === 'IMG') el.style.display = 'none';
+    else el.style.display = 'flex';
+  });
+};
+
+// ===== HELPERS =====
+async function logToolUse(name, detail) {
+  if (!currentUser) return;
+  try {
+    await addDoc(collection(db,'toolHistory'), {uid:currentUser.uid, type:'tool', name, detail, createdAt:serverTimestamp()});
+    await updateDoc(doc(db,'users',currentUser.uid), {toolUsage:increment(1)});
+  } catch(e) {}
+}
+async function logDownload(fileName, size) {
+  if (!currentUser) return;
+  try {
+    await addDoc(collection(db,'downloads'), {uid:currentUser.uid, fileName, size, createdAt:serverTimestamp()});
+    await updateDoc(doc(db,'users',currentUser.uid), {downloads:increment(1)});
+  } catch(e) {}
+}
+
+function formatBytes(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1024*1024) return (b/1024).toFixed(1) + ' KB';
+  return (b/1024/1024).toFixed(2) + ' MB';
+}
+function timeAgo(ts) {
+  if (!ts) return '';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const diff = (Date.now() - d.getTime()) / 1000;
+  if (diff < 60) return 'just now';
+  if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+  return Math.floor(diff/86400) + 'd ago';
+}
+function typeColor(t) {
+  const map = {login:'var(--cyan)',tool:'var(--accent3)',module:'var(--green)',download:'var(--yellow)'};
+  return map[t] || 'var(--text3)';
+}
+function statusClass(s) {
+  if (s === 'resolved') return 'status-resolved';
+  if (s === 'closed') return 'status-closed';
+  return 'status-open';
+}
+function notifIcon(t) {
+  const map = {announcement:'📢',update:'🔄',maintenance:'🔧',tutorial:'🎓'};
+  return map[t] || '🔔';
+}
+function notifBg(t) {
+  const map = {announcement:'rgba(108,99,255,0.12)',update:'rgba(6,182,212,0.12)',maintenance:'rgba(245,158,11,0.12)',tutorial:'rgba(34,197,94,0.12)'};
+  return map[t] || 'rgba(92,96,112,0.1)';
+}
+function extractYouTubeId(url) {
+  if (!url) return null;
+  const m = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+  return m ? m[1] : null;
+}
+
+// ===== TOAST =====
+window.toast = (msg, type = 'info') => {
+  const icons = {success:'✓',error:'✕',info:'ℹ',warning:'⚠'};
+  const container = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<span class="toast-icon">${icons[type]}</span><span class="toast-msg">${msg}</span><button class="toast-close" onclick="this.parentElement.remove()">✕</button>`;
+  container.appendChild(t);
+  setTimeout(() => { t.classList.add('removing'); setTimeout(() => t.remove(), 300); }, 4000);
+};
+</script>
+</body>
+</html>
